@@ -33,7 +33,7 @@ def product_redirect():
 
 @app.get("/analysis")
 def analysis():
-    """Analysis dashboard (presentation)."""
+    """Analysis dashboard."""
     return render_template("index.html")
 
 

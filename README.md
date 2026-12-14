@@ -1,4 +1,4 @@
-# Video Game Sales – ML Project (CME4403) · Vercel deployment branch
+# Video Game Sales Prediction Models Analysis · Vercel deployment branch
 
 This **`vercel`** branch contains **only the website** (product page + analysis dashboard), ready to deploy on
 [Vercel](https://vercel.com). The notebook, the raw data and the original model files are on **`master`**.
