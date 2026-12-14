@@ -31,7 +31,7 @@ float32 rounding (< 1e-6 on the log scale) for the neural networks (checked on a
 2. On vercel.com: **Add New… → Project**, import the GitHub repository.
 3. Framework preset: **Other**. Leave the build and output settings empty (`vercel.json` configures everything).
 4. After the project is created: **Settings → Git → Production Branch** = `vercel` (or deploy the branch as a preview).
-5. Deploy. The pages are at `https://<project>.vercel.app/product` (product page) and `/` (analysis dashboard).
+5. Deploy. The pages are at `https://<project>.vercel.app/` (product page) and `/analysis` (analysis dashboard).
 
 Or with the CLI from this branch: `npm i -g vercel`, then `vercel` (preview) / `vercel --prod`.
 
@@ -45,7 +45,7 @@ py -3.12 -m venv .venv
 .venv\Scripts\python web\app.py
 ```
 
-Open <http://127.0.0.1:5000/product> and <http://127.0.0.1:5000/>.
+Open <http://127.0.0.1:5000/> and <http://127.0.0.1:5000/analysis>.
 
 ## Updating the models
 

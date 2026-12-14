@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, redirect, render_template, request
 
 from predictor import MODEL_INFO, REFERENCE_INFO, REFERENCE_MODEL, Predictor
 
@@ -21,15 +21,20 @@ def bad_request(message):
 
 
 @app.get("/")
-def index():
-    """Analysis dashboard (presentation)."""
-    return render_template("index.html")
-
-
-@app.get("/product")
 def product():
     """Product page: enter a game, get a forecast from every model."""
     return render_template("product.html")
+
+
+@app.get("/product")
+def product_redirect():
+    return redirect("/")
+
+
+@app.get("/analysis")
+def analysis():
+    """Analysis dashboard (presentation)."""
+    return render_template("index.html")
 
 
 @app.get("/api/meta")
@@ -186,10 +191,10 @@ if __name__ == "__main__":
     import webbrowser
 
     url = "http://127.0.0.1:5000"
-    print(f"\n  Analysis dashboard  ->  {url}/")
-    print(f"  Product page        ->  {url}/product\n")
+    print(f"\n  Product page        ->  {url}/")
+    print(f"  Analysis dashboard  ->  {url}/analysis\n")
     if "--open" in sys.argv:
-        page = "/product" if "--product" in sys.argv else "/"
+        page = "/analysis" if "--analysis" in sys.argv else "/"
         threading.Timer(1.0, lambda: webbrowser.open(url + page)).start()
     app.run(host="127.0.0.1", port=5000, debug=False)
 
